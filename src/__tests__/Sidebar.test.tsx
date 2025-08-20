@@ -8,8 +8,10 @@ jest.mock('next/navigation', () => ({
 
 // Mock dynamic imports
 jest.mock('next/dynamic', () => {
-  return function mockDynamic(loader: any) {
-    return () => <div data-testid="mock-icon" />;
+  return function mockDynamic() {
+    const MockIcon = () => <div data-testid="mock-icon" />;
+    MockIcon.displayName = 'MockIcon';
+    return MockIcon;
   };
 });
 
